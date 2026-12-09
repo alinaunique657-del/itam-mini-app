@@ -19,6 +19,10 @@ h2{font-size:1.35rem}
 h3{font-size:1.12rem}
 article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
 .hero{background:#243931;border-color:#4e6f56;padding:24px}
+.today-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){
+  .today-actions{flex-direction:column;align-items:stretch}
+}
 .hero time,.status{color:var(--accent);font-weight:700}
 .catalog-search{width:100%;margin-bottom:12px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -50,6 +54,52 @@ dialog::backdrop{background:#000a}
 .registration-photo{display:block;width:min(100%,225px);height:auto;margin:0 auto 12px;border-radius:12px}
 .qr-code{font-size:2rem;font-weight:800;letter-spacing:.14em;color:var(--accent)}
 [hidden]{display:none!important}
+
+:root {
+  --bg:#111319;
+  --card:#1b1e28;
+  --line:#363b4c;
+  --ink:#f7f5ff;
+  --muted:#bbc0d4;
+  --accent:#d3c7ff;
+}
+body { background:radial-gradient(ellipse at top, #262138 0, var(--bg) 26rem); }
+header { gap:12px; padding-block:16px; }
+header > span { font-size:1.35rem; letter-spacing:-.05em; }
+header a { border:1px solid var(--line); border-radius:999px; padding:6px 12px; text-decoration:none; }
+h1 { margin-bottom:18px; }
+article { border-radius:18px; padding:16px; }
+button { color:#231a3e; }
+button:disabled { background:#39304e; color:var(--ink); }
+.hero { background:linear-gradient(135deg,#3b2e59,#242232 70%); border-color:#614e84; }
+.today-actions { margin-top:16px; }
+.today-actions button + button { background:#2e2743; color:var(--ink); border-color:#77639b; }
+.catalog-search, input { background:#181b24; }
+.filters { gap:6px; }
+.filters button { border-radius:999px; padding:7px 12px; font-size:.875rem; }
+.filters button[aria-pressed="true"] { color:#231a3e; }
+#catalog-items summary { list-style:none; display:flex; align-items:start; gap:12px; justify-content:space-between; }
+#catalog-items summary::-webkit-details-marker { display:none; }
+#catalog-items summary::after { content:"+"; color:var(--accent); }
+#catalog-items details[open] summary::after { content:"−"; }
+#catalog-items summary h2 { font-size:1.12rem; margin-bottom:0; }
+#catalog-items article > .muted { font-size:.82rem; margin-bottom:6px; }
+#deadlines article:not(.hero) { border-inline-start:3px solid #77639b; }
+progress { appearance:none; border:0; border-radius:999px; overflow:hidden; background:#393248; }
+progress::-webkit-progress-bar { background:#393248; }
+progress::-webkit-progress-value { background:var(--accent); }
+progress::-moz-progress-bar { background:var(--accent); }
+nav { background:#171923; }
+nav div { gap:6px; }
+nav button { min-height:48px; }
+nav button[aria-current] { background:#322949; }
+.mentor-photo { border:1px solid #77639b; }
+dialog { border-color:#77639b; box-shadow:0 12px 40px #090710aa; }
+@media (max-width:480px) {
+  header, main { padding-inline:16px; }
+  article { padding:14px; }
+  .hero { padding:18px; }
+}
 </style>
 </head>
 <body>
@@ -61,8 +111,10 @@ dialog::backdrop{background:#000a}
     <time datetime="2026-12-12T18:00:00+03:00">12 декабря · 18:00</time>
     <h2>Первый проект на Python</h2>
     <p id="today-text"></p>
-    <button data-go="catalog">Открыть занятие</button>
-    <button id="browse-courses" type="button">Выбрать курс</button>
+    <div class="today-actions">
+      <button data-go="catalog">Открыть занятие</button>
+      <button id="browse-courses" type="button">Выбрать курс</button>
+    </div>
   </article>
   <article><h2>Ближайший дедлайн</h2><p>14 декабря · Практика по циклам</p><button data-go="deadlines">Все задания</button></article>
 </section>
