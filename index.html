@@ -21,12 +21,12 @@ article{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 .hero{background:#243931;border-color:#4e6f56;padding:24px}
 .hero time,.status{color:var(--accent);font-weight:700}
 .muted{color:var(--muted)}
-button,.button{font:inherit;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid transparent;text-decoration:none}
-button,.button{background:var(--accent);color:#15230d}
+button{font:inherit;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid transparent;text-decoration:none}
+button{background:var(--accent);color:#15230d}
 button:disabled{background:#314834;color:var(--ink);cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 nav{position:fixed;inset:auto 0 0;background:#171d22;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:620px;margin:auto}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:620px;margin:auto}
 nav button{background:transparent;color:var(--muted);padding:6px 0;font-size:clamp(.65rem,2.7vw,.85rem)}
 nav button[aria-current]{background:#293c30;color:var(--accent)}
 nav span{display:block;font-size:1.2rem}
@@ -34,7 +34,6 @@ form{margin-top:16px}
 input{display:block;margin:6px 0 10px;width:9rem;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:inherit}
 progress{width:100%;height:13px;accent-color:var(--accent);margin-bottom:12px}
 details a{color:var(--accent)}
-img{display:block;margin:12px 0;max-width:100%;border:8px solid white;border-radius:8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -60,7 +59,7 @@ img{display:block;margin:12px 0;max-width:100%;border:8px solid white;border-rad
     <p>Аудитория Б-401 <span class="muted">· раньше Б-302</span></p>
     <button id="register" type="button">Записаться</button>
     <form id="checkin-form" hidden>
-      <label for="code">Запасной код с экрана организатора</label>
+      <label for="code">Запасной код занятия</label>
       <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" required>
       <button type="submit">Отметиться</button>
     </form>
@@ -89,15 +88,6 @@ img{display:block;margin:12px 0;max-width:100%;border:8px solid white;border-rad
   <article><h3>14 декабря · Практика по циклам</h3><p>Python · Не сдано</p></article>
   <article><h3>16 декабря · Презентация проекта</h3><p>Дизайн · На проверке</p></article>
 </section>
-<section id="organizer" hidden>
-  <h1>Организатор</h1>
-  <article><h2>Python</h2><p class="muted">Тестовые показатели</p>
-    <p id="metric"></p><p>Сдали последнее ДЗ: 14 из 19 (74%)</p><p>Завершили курс: 10 из 19 (53%)</p>
-  </article>
-  <article><h2>Чекин на занятие</h2><img id="qr" width="160" height="160" alt="QR для чекина">
-    <p>Запасной код: <strong>4826</strong></p><a id="scan" class="button">Открыть ссылку из QR</a>
-  </article>
-</section>
 <section id="services" hidden>
   <h1>Сервисы ITAM</h1>
   <article><h2>Менторская программа</h2><p>Помощь с выбором направления и развитием в IT.</p><p class="muted">Ссылка на программу пока не добавлена.</p></article>
@@ -109,7 +99,6 @@ img{display:block;margin:12px 0;max-width:100%;border:8px solid white;border-rad
   <button data-go="catalog"><span aria-hidden="true">▤</span>Каталог</button>
   <button data-go="courses"><span aria-hidden="true">◫</span>Курсы</button>
   <button data-go="deadlines"><span aria-hidden="true">◷</span>Дедлайны</button>
-  <button data-go="organizer"><span aria-hidden="true">▥</span>Организатор</button>
 </div></nav>
 <script>
 const byId = (id) => document.getElementById(id);
@@ -145,9 +134,6 @@ function render() {
   const lessons = attendance ? 4 : 3;
   byId("lesson-label").textContent = `Занятия: ${lessons} из 5`;
   byId("lessons").value = lessons;
-  const total = 19 + Number(registered);
-  const visits = 12 + Number(Boolean(attendance));
-  byId("metric").textContent = `Пришли: ${visits} из ${total} (${Math.round(visits / total * 100)}%)`;
 }
 
 function checkIn(method) {
@@ -184,13 +170,10 @@ byId("checkin-form").addEventListener("submit", (event) => {
   if (byId("code").value.trim() === "4826") {
     checkIn("code");
   } else {
-    message = "Код не подошёл. Сверь его с экраном организатора.";
+    message = "Код не подошёл. Проверь код занятия.";
     render();
   }
 });
-const url = new URL(checkinHash, location.href).href;
-byId("scan").href = url;
-byId("qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(url);
 openPage("today");
 render();
 handleQr();
@@ -198,3 +181,4 @@ window.addEventListener("hashchange", handleQr);
 </script>
 </body>
 </html>
+
