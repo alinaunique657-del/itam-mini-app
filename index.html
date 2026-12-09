@@ -1,223 +1,200 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Мой ITAM</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      max-width: 680px;
-      margin: auto;
-      padding: 20px;
-      background: #f3f5fa;
-      color: #172033;
-      font: 16px/1.5 system-ui, sans-serif;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    button, .scan-link {
-      display: inline-block;
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 10px;
-      background: #284ac9;
-      color: white;
-      font: inherit;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    nav button { background: white; color: #172033; }
-    nav button[aria-current="page"] { background: #284ac9; color: white; }
-    button:disabled { opacity: .6; cursor: default; }
-    section > article {
-      background: white;
-      padding: 18px;
-      margin: 12px 0;
-      border-radius: 16px;
-    }
-    h1, h2, h3 { margin-top: 0; }
-    input {
-      width: 110px;
-      padding: 10px;
-      border: 1px solid #687386;
-      border-radius: 8px;
-      font: inherit;
-    }
-    progress { width: 100%; accent-color: #284ac9; }
-    img { display: block; max-width: 100%; }
-    [role="status"] { font-weight: 600; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Мой ITAM</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101317;--card:#1b2228;--line:#36434a;--ink:#f2f6f3;--muted:#b8c5c6;--accent:#b8f278}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:620px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+header a{color:var(--accent);font-size:.875rem}
+main{padding-top:12px;padding-bottom:110px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.04;letter-spacing:-.055em}
+h2{font-size:1.35rem}
+h3{font-size:1.12rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.hero{background:#243931;border-color:#4e6f56;padding:24px}
+.hero time,.status{color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+button,.button{font:inherit;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid transparent;text-decoration:none}
+button,.button{background:var(--accent);color:#15230d}
+button:disabled{background:#314834;color:var(--ink);cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{position:fixed;inset:auto 0 0;background:#171d22;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:620px;margin:auto}
+nav button{background:transparent;color:var(--muted);padding:6px 0;font-size:clamp(.65rem,2.7vw,.85rem)}
+nav button[aria-current]{background:#293c30;color:var(--accent)}
+nav span{display:block;font-size:1.2rem}
+form{margin-top:16px}
+input{display:block;margin:6px 0 10px;width:9rem;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:inherit}
+progress{width:100%;height:13px;accent-color:var(--accent);margin-bottom:12px}
+details a{color:var(--accent)}
+img{display:block;margin:12px 0;max-width:100%;border:8px solid white;border-radius:8px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <h1>Мой ITAM</h1>
-  <nav aria-label="Разделы">
-    <button data-page="catalog">Каталог</button>
-    <button data-page="courses">Мои курсы</button>
-    <button data-page="deadlines">Дедлайны</button>
-    <button data-page="organizer">Организатор</button>
-  </nav>
+<header><span>Мой ITAM</span><a href="#services" data-go="services">Сервисы ITAM</a></header>
+<main>
+<section id="today">
+  <h1>Сегодня</h1>
+  <article class="hero">
+    <time datetime="2026-12-12T18:00:00+03:00">12 декабря · 18:00</time>
+    <h2>Первый проект на Python</h2>
+    <p id="today-text"></p>
+    <button data-go="catalog">Открыть занятие</button>
+  </article>
+  <article><h2>Ближайший дедлайн</h2><p>13 декабря · SQL-запросы</p><button data-go="deadlines">Все задания</button></article>
+</section>
+<section id="catalog" hidden>
+  <h1>Каталог</h1>
+  <article>
+    <p class="muted">Курс · 12 декабря, 18:00</p>
+    <h2>Первый проект на Python</h2>
+    <p>Напишем первую программу. Можно прийти без опыта.</p>
+    <p>Аудитория Б-401 <span class="muted">· раньше Б-302</span></p>
+    <button id="register" type="button">Записаться</button>
+    <form id="checkin-form" hidden>
+      <label for="code">Запасной код с экрана организатора</label>
+      <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" required>
+      <button type="submit">Отметиться</button>
+    </form>
+    <p id="feedback" class="status" role="status"></p>
+    <p id="badge" hidden>🏅 QR сдался первым. Сканер не справился. Ты — да.</p>
+  </article>
+  <article><p class="muted">Мастер-класс · 16 декабря, 17:00</p><h2>Введение в дизайн</h2><p>Аудитория Б-205. Разберём первый экран приложения.</p><p class="muted">Запись скоро откроется</p></article>
+</section>
+<section id="courses" hidden>
+  <h1>Мои курсы</h1>
+  <p id="empty">Твоя запись появится здесь после регистрации.</p>
+  <article id="course" hidden>
+    <h2>Первый проект на Python</h2>
+    <p>Ближайшее занятие · 12 декабря, 18:00</p>
+    <p class="status">Аудитория изменилась: Б-302 → Б-401</p>
+    <label id="lesson-label" for="lessons"></label>
+    <progress id="lessons" max="5" value="3"></progress>
+    <label for="homework">Домашки: 2 из 4 сданы</label>
+    <progress id="homework" max="4" value="2"></progress>
+    <button data-go="deadlines">Посмотреть дедлайны</button>
+  </article>
+</section>
+<section id="deadlines" hidden>
+  <h1>Дедлайны</h1>
+  <article><h3>13 декабря · SQL-запросы</h3><p>Аналитика данных · Требует исправления</p></article>
+  <article><h3>14 декабря · Практика по циклам</h3><p>Python · Не сдано</p></article>
+  <article><h3>16 декабря · Презентация проекта</h3><p>Дизайн · На проверке</p></article>
+</section>
+<section id="organizer" hidden>
+  <h1>Организатор</h1>
+  <article><h2>Python</h2><p class="muted">Тестовые показатели</p>
+    <p id="metric"></p><p>Сдали последнее ДЗ: 14 из 19 (74%)</p><p>Завершили курс: 10 из 19 (53%)</p>
+  </article>
+  <article><h2>Чекин на занятие</h2><img id="qr" width="160" height="160" alt="QR для чекина">
+    <p>Запасной код: <strong>4826</strong></p><a id="scan" class="button">Открыть ссылку из QR</a>
+  </article>
+</section>
+<section id="services" hidden>
+  <h1>Сервисы ITAM</h1>
+  <article><h2>Менторская программа</h2><p>Помощь с выбором направления и развитием в IT.</p><p class="muted">Ссылка на программу пока не добавлена.</p></article>
+  <article><h2>База знаний</h2><p class="muted">Ссылка на базу знаний пока не добавлена.</p></article>
+</section>
+</main>
+<nav aria-label="Основная навигация"><div>
+  <button data-go="today"><span aria-hidden="true">⌂</span>Сегодня</button>
+  <button data-go="catalog"><span aria-hidden="true">▤</span>Каталог</button>
+  <button data-go="courses"><span aria-hidden="true">◫</span>Курсы</button>
+  <button data-go="deadlines"><span aria-hidden="true">◷</span>Дедлайны</button>
+  <button data-go="organizer"><span aria-hidden="true">▥</span>Организатор</button>
+</div></nav>
+<script>
+const byId = (id) => document.getElementById(id);
+const registrationKey = "my-itam-demo-registered-v1";
+const attendanceKey = "my-itam-demo-attendance-v1";
+const checkinHash = "#checkin-python";
+let registered = localStorage.getItem(registrationKey) === "yes";
+let attendance = localStorage.getItem(attendanceKey);
+let message = "";
 
-  <main>
-    <section id="catalog">
-      <h2>Каталог</h2>
-      <article>
-        <h3>Первый проект на Python</h3>
-        <p>12 декабря, 18:00 · аудитория Б-401</p>
-        <p>Напишем и запустим первую программу. Можно прийти без опыта.</p>
-        <button id="register" type="button">Записаться</button>
-        <p id="registration-status" role="status"></p>
+function openPage(id) {
+  document.querySelectorAll("main > section").forEach((section) => {
+    section.hidden = section.id !== id;
+  });
+  document.querySelectorAll("nav button").forEach((button) => {
+    if (button.dataset.go === id) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
 
-        <form id="checkin-form" hidden>
-          <p>QR не считывается? Введи код с экрана организатора.</p>
-          <label for="code">Код занятия</label>
-          <input id="code" inputmode="numeric" maxlength="4" required>
-          <button type="submit">Отметиться</button>
-        </form>
-        <p id="attendance-status" role="status"></p>
-        <p id="badge" hidden>🏅 QR сдался первым. Сканер не справился. Ты — да.</p>
-      </article>
-    </section>
+function render() {
+  byId("today-text").textContent = registered
+    ? "Ты записана. Обрати внимание: новая аудитория Б-401."
+    : "Практический курс для тех, кто хочет начать с Python.";
+  byId("register").disabled = registered;
+  byId("register").textContent = registered ? "Вы записаны" : "Записаться";
+  byId("checkin-form").hidden = !registered || Boolean(attendance);
+  byId("feedback").textContent = attendance ? "Посещение засчитано ✓" : message;
+  byId("badge").hidden = attendance !== "code";
+  byId("empty").hidden = registered;
+  byId("course").hidden = !registered;
+  const lessons = attendance ? 4 : 3;
+  byId("lesson-label").textContent = `Занятия: ${lessons} из 5`;
+  byId("lessons").value = lessons;
+  const total = 19 + Number(registered);
+  const visits = 12 + Number(Boolean(attendance));
+  byId("metric").textContent = `Пришли: ${visits} из ${total} (${Math.round(visits / total * 100)}%)`;
+}
 
-    <section id="courses" hidden>
-      <h2>Мои курсы</h2>
-      <p id="no-courses">После записи курс появится здесь.</p>
-      <article id="course-card" hidden>
-        <h3>Первый проект на Python</h3>
-        <p>12 декабря, 18:00 · аудитория изменилась: Б-302 → Б-401</p>
-        <label for="lessons-progress" id="lessons-label"></label>
-        <progress id="lessons-progress" max="5" value="3"></progress>
-        <label for="homework-progress">Домашки: 2 из 4 сданы</label>
-        <progress id="homework-progress" max="4" value="2"></progress>
-        <p>Следующее задание — «Практика по циклам», до 14 декабря.</p>
-      </article>
-    </section>
+function checkIn(method) {
+  if (!registered) {
+    message = "Сначала запишись на занятие, затем повтори чекин.";
+  } else if (!attendance) {
+    attendance = method;
+    localStorage.setItem(attendanceKey, method);
+  }
+  render();
+}
 
-    <section id="deadlines" hidden>
-      <h2>Дедлайны</h2>
-      <article>
-        <h3>13 декабря · Аналитика данных</h3>
-        <p>SQL-запросы · требует исправления</p>
-      </article>
-      <article>
-        <h3>14 декабря · Первый проект на Python</h3>
-        <p>Практика по циклам · не сдано</p>
-      </article>
-      <article>
-        <h3>16 декабря · Дизайн</h3>
-        <p>Презентация проекта · на проверке</p>
-      </article>
-    </section>
+function handleQr() {
+  if (location.hash !== checkinHash) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  openPage("catalog");
+  checkIn("qr");
+}
 
-    <section id="organizer" hidden>
-      <h2>Организатор</h2>
-      <p>Тестовые показатели по курсу Python</p>
-      <article>
-        <p id="attendance-metric"></p>
-        <p>Сдали последнее ДЗ: 14 из 19 (74%)</p>
-        <p>Завершили курс: 10 из 19 (53%)</p>
-      </article>
-      <article>
-        <h3>Чекин на занятие</h3>
-        <img id="qr" width="180" height="180" alt="QR-код для чекина">
-        <p><a id="scan-link" class="scan-link">Открыть ссылку из QR</a></p>
-        <p>Запасной код: <strong>4826</strong></p>
-      </article>
-    </section>
-  </main>
-
-  <script>
-    const byId = (id) => document.getElementById(id);
-    const registrationKey = "my-itam-demo-registered-v1";
-    const attendanceKey = "my-itam-demo-attendance-v1";
-    const checkinHash = "#checkin-python";
-
-    let registered = localStorage.getItem(registrationKey) === "yes";
-    let attendance = localStorage.getItem(attendanceKey);
-    let statusMessage = "";
-
-    function openPage(pageId) {
-      document.querySelectorAll("main > section").forEach((section) => {
-        section.hidden = section.id !== pageId;
-      });
-      document.querySelectorAll("nav button").forEach((button) => {
-        if (button.dataset.page === pageId) {
-          button.setAttribute("aria-current", "page");
-        } else {
-          button.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    function render() {
-      byId("register").disabled = registered;
-      byId("registration-status").textContent = registered ? "Вы записаны." : "";
-      byId("checkin-form").hidden = !registered || Boolean(attendance);
-      byId("attendance-status").textContent = attendance
-        ? "Посещение засчитано ✅"
-        : statusMessage;
-      byId("badge").hidden = attendance !== "code";
-      byId("no-courses").hidden = registered;
-      byId("course-card").hidden = !registered;
-
-      const lessons = attendance ? 4 : 3;
-      byId("lessons-label").textContent = `Занятия: ${lessons} из 5`;
-      byId("lessons-progress").value = lessons;
-
-      const registrations = 19 + Number(registered);
-      const visits = 12 + Number(Boolean(attendance));
-      const rate = Math.round(visits / registrations * 100);
-      byId("attendance-metric").textContent =
-        `Пришли: ${visits} из ${registrations} записавшихся (${rate}%)`;
-    }
-
-    function checkIn(method) {
-      if (!registered) {
-        statusMessage = "Сначала запишись на занятие, затем открой QR ещё раз.";
-      } else if (!attendance) {
-        attendance = method;
-        localStorage.setItem(attendanceKey, method);
-      }
-      render();
-    }
-
-    function handleQr() {
-      if (location.hash !== checkinHash) return;
-      history.replaceState(null, "", location.pathname + location.search);
-      openPage("catalog");
-      checkIn("qr");
-    }
-
-    document.querySelectorAll("nav button").forEach((button) => {
-      button.addEventListener("click", () => openPage(button.dataset.page));
-    });
-
-    byId("register").addEventListener("click", () => {
-      registered = true;
-      statusMessage = "";
-      localStorage.setItem(registrationKey, "yes");
-      render();
-    });
-
-    byId("checkin-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (byId("code").value.trim() === "4826") {
-        checkIn("code");
-      } else {
-        statusMessage = "Код не подошёл. Сверь его с экраном организатора.";
-        render();
-      }
-    });
-
-    const checkinUrl = new URL(checkinHash, location.href).href;
-    byId("scan-link").href = checkinUrl;
-    byId("qr").src =
-      "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
-      encodeURIComponent(checkinUrl);
-
-    openPage("catalog");
+document.querySelectorAll("[data-go]").forEach((element) => {
+  element.addEventListener("click", (event) => {
+    event.preventDefault();
+    openPage(element.dataset.go);
+  });
+});
+byId("register").addEventListener("click", () => {
+  registered = true;
+  message = "";
+  localStorage.setItem(registrationKey, "yes");
+  render();
+});
+byId("checkin-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (byId("code").value.trim() === "4826") {
+    checkIn("code");
+  } else {
+    message = "Код не подошёл. Сверь его с экраном организатора.";
     render();
-    handleQr();
-    window.addEventListener("hashchange", handleQr);
-  </script>
+  }
+});
+const url = new URL(checkinHash, location.href).href;
+byId("scan").href = url;
+byId("qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(url);
+openPage("today");
+render();
+handleQr();
+window.addEventListener("hashchange", handleQr);
+</script>
 </body>
 </html>
