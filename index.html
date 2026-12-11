@@ -105,10 +105,7 @@ header { gap:8px; }
 header a { flex:none; }
 main { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
 #catalog article, #catalog-items, .mentor-card > div { min-width:0; }
-#registration-status {
-  display:inline-block; margin:4px 0 0; padding:4px 10px;
-  border-radius:999px; background:#39304e; color:var(--ink); font-size:.875rem;
-}
+#python-actions { display:flow-root; }
 #checkin-actions { display:grid; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
 .checkin-buttons { display:flex; flex-wrap:wrap; gap:10px; }
 .checkin-buttons button { min-height:44px; margin:0; }
@@ -249,8 +246,6 @@ nav { z-index:2; }
     <button data-filter="saved" aria-pressed="false">Мои планы</button>
   </div>
   <div id="python-actions">
-    <button id="register" type="button">Записаться</button>
-    <p id="registration-status" hidden>Вы записаны</p>
     <div id="checkin-actions" hidden>
       <div class="checkin-buttons">
         <button id="scan-qr" type="button">Сканировать QR</button>
@@ -421,8 +416,6 @@ function render() {
   byId("today-text").textContent = enrolled.has("python")
     ? "Ты записана. Обрати внимание: новая аудитория Б-401."
     : "Практический курс для тех, кто хочет начать с Python.";
-  byId("register").hidden = enrolled.has("python");
-  byId("registration-status").hidden = !enrolled.has("python");
   byId("checkin-actions").hidden = !enrolled.has("python") || Boolean(attendance);
   byId("feedback").textContent = attendance ? "Посещение засчитано ✓" : message;
   byId("empty").hidden = enrolled.size > 0;
@@ -459,7 +452,6 @@ function openRegistration(id, title) {
   registrationDialog.showModal();
 }
 
-byId("register").addEventListener("click", () => openRegistration("python", pythonCourse.title));
 registrationDialog.addEventListener("close", () => {
   const courseId = pendingCourse;
   pendingCourse = null;
@@ -594,12 +586,6 @@ const activityCards = activities.map((activity) => {
     byId("catalog-items").append(article);
     return { activity, article, toggle: null };
   }
-  if (activity.id === "python") {
-    details.append(summary, description, document.getElementById("python-actions"));
-    article.append(category, scheduleLine(activity.id), details);
-    byId("catalog-items").append(article);
-    return { activity, article, toggle: null };
-  }
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.addEventListener("click", () => {
@@ -613,6 +599,7 @@ const activityCards = activities.map((activity) => {
     renderCatalog();
   });
   details.append(summary, description, toggle);
+  if (activity.id === "python") details.append(byId("python-actions"));
   article.append(category);
   if (activity.kind === "course") article.append(scheduleLine(activity.id));
   article.append(details);
@@ -632,7 +619,7 @@ function renderCatalog() {
       (filter === "saved" && saved);
     const searchable = `${activity.title} ${activity.description}`.toLocaleLowerCase("ru");
     article.hidden = !matchesKind || !searchable.includes(query);
-    if (activity.kind === "course" && toggle) {
+    if (activity.kind === "course") {
       toggle.disabled = enrolled.has(activity.id);
       toggle.textContent = toggle.disabled ? "Вы записаны" : "Записаться";
     } else if (toggle) {
